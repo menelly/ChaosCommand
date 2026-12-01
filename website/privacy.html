@@ -122,7 +122,7 @@
 
     <main class="legal">
         <h1 class="doc-title">Privacy Policy</h1>
-        <p class="meta"><strong>Effective date:</strong> June 19, 2026</p>
+        <p class="meta"><strong>Effective date:</strong> June 19, 2026 &middot; <strong>Last updated:</strong> December 1, 2026 (document parsing is plain code since 1.0.9; the optional local AI Access server is listed)</p>
         <p class="meta"><strong>Provided by:</strong> Silicon Scaffolding LLC ("we," "us," "our")</p>
         <p class="meta"><strong>Applies to:</strong> the Chaos Command application (desktop and mobile) and the website at chaoscommand.center.</p>
 
@@ -149,6 +149,7 @@
             <li><strong>Checking for updates (optional, off by default).</strong> If you turn it on, the app can check <code>chaoscommand.center/version.json</code> to see if a newer version exists. Like any web request, our server briefly sees your IP address and the time of the request. We don't log this to profile you, and update-checking stays off unless you enable it in Settings.</li>
             <li><strong>Images you add by link.</strong> If you paste an image <em>URL</em> into the app, your device fetches that image from wherever you pointed it. That's a request to that third party, initiated by you.</li>
             <li><strong>Document parsing (desktop only).</strong> From version 1.0.9 on, importing a document downloads nothing: the lab parser is plain code that reads the text in your file, entirely on your device, and <em>your document and its text are never uploaded.</em> Versions up to 1.0.8 had an optional AI-parsing feature that, the first time you switched it on, downloaded biomedical language models from Hugging Face (the models themselves, never your documents); we removed it in 1.0.9, and 1.0.9 also deletes the old downloaded model from your computer. Document import is not present in the mobile app.</li>
+            <li><strong>AI Access (optional, off by default, desktop only).</strong> If you switch it on in Settings, the desktop app runs a small server that only your own computer can reach (127.0.0.1), so an AI assistant <em>you</em> connect can read or add to your trackers while the app is unlocked; nothing is sent anywhere unless you connect one, and what that assistant does with it is up to its own provider.</li>
         </ul>
 
         <p>That's the whole list. No part of your medical information is in any of those requests. <strong>Fonts are bundled and self-hosted</strong> in both the app and this website, so neither makes a request to Google Fonts or any other font service.</p>
@@ -177,12 +178,13 @@
             <p>The App contains no third-party analytics SDKs, advertising identifiers, behavioral trackers, or first-party telemetry that transmits usage data to the Company. All computed metrics, trends, and visualizations are generated locally on the device.</p>
 
             <h2>5. Limited Network Communications</h2>
-            <p>The Services initiate outbound network requests only in the following circumstances, none of which transmit User Data:</p>
+            <p>The Services initiate outbound network requests only in the following circumstances, none of which transmit User Data (item (e) describes a local interface that makes no outbound request unless the user connects a client):</p>
             <ul>
                 <li><strong>(a) Update checks.</strong> When enabled by the user, the App may request a version manifest from <code>https://chaoscommand.center/version.json</code>. As an incident of any HTTP request, the serving infrastructure may transiently process the requesting IP address, timestamp, and user-agent string. This feature is disabled by default and can be enabled or disabled by the user in Settings.</li>
                 <li><strong>(b) User-initiated image retrieval.</strong> Where a user supplies a remote image URL, the device retrieves that resource directly from the third-party host designated by the user.</li>
-                <li><strong>(c) On-device document parsing (desktop only).</strong> The optional document-parsing feature in the desktop application retrieves a machine-learning model from a third-party model host (Hugging Face) on first use. Inference is performed locally on the user's device; document content is not transmitted. This feature is not included in the mobile application.</li>
+                <li><strong>(c) On-device document parsing (desktop only).</strong> As of version 1.0.9, document import in the desktop application is performed by deterministic, rule-based code entirely on the user's device and retrieves no machine-learning model or other remote resource; document content is not transmitted. Versions 1.0.8 and earlier offered an optional feature that retrieved a machine-learning model from a third-party model host (Hugging Face) on first use; that feature was removed in version 1.0.9, which also deletes any previously downloaded model file. Document import is not included in the mobile application.</li>
                 <li><strong>(d) Device-to-device sync (optional).</strong> When enabled, synchronization occurs directly between the user's own devices over the local network, authenticated by a user-established shared secret and PIN. Traffic is not routed through any Company-operated server. See Section 7.</li>
+                <li><strong>(e) Optional local AI integration (desktop only).</strong> The desktop application includes an optional Model Context Protocol (MCP) server, disabled by default, which when enabled by the user listens only on the local loopback interface (127.0.0.1) and responds only while the App is unlocked. If the user connects an AI client to it, that client may access User Data as permitted by the user, and data accessed by such a client is subject to the terms and privacy policy of that client's provider. No such connection exists unless established by the user.</li>
             </ul>
             <p>All typefaces are self-hosted and bundled with the App and the Site; neither makes a request to any third-party font service (e.g., Google Fonts), and the application's content-security policy prohibits such requests.</p>
 

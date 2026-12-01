@@ -1,7 +1,7 @@
 # 🏥 Chaos Command
 ## Privacy-First Health Tracking for Real Humans
 
-**Current version: v1.0.7** (on the Microsoft Store and Google Play) &middot; [Recent Updates](#recent-updates) &middot; [What it costs](#what-it-costs-nothing) &middot; [License: PolyForm Noncommercial](#license)
+**Current version: v1.0.9** in source &middot; **v1.0.8** is the newest build at [chaoscommand.center/download](https://chaoscommand.center/download) &middot; free on the Microsoft Store and Google Play &middot; [Recent Updates](#recent-updates) &middot; [What it costs](#what-it-costs-nothing) &middot; [License: PolyForm Noncommercial](#license)
 
 > *"Dreamed by Ren, implemented by Ace, inspired by mitochondria who've been on strike since birth"*
 
